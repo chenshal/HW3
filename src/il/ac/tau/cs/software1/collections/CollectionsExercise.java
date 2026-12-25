@@ -3,7 +3,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.HashMap;
-
+import java.util.Collections;
+import java.util.Comparator;
 public class CollectionsExercise {
 
 	/*
@@ -52,7 +53,24 @@ public class CollectionsExercise {
 	 * @post: lst is not changed
 	 */
 	public static List<Integer> weirdSort(List<Integer> lst, int p) { // Question 15
-		// TODO: implement
-		return null;
+		List<Integer> result = new java.util.ArrayList<Integer>(lst);
+		Comparator<Integer> comparator = new Comparator<Integer>() {
+			@Override
+			public int compare(Integer a, Integer b) {
+				double cosA = Math.cos(a % p);
+				double cosB = Math.cos(b % p);
+				if (cosA < cosB) {
+					return -1;
+				}
+				else if (cosA > cosB) {
+					return 1;
+				}
+				else {
+					return 0;
+				}
+			}
+		};
+		Collections.sort(result, comparator);
+		return result;
 	}
 }
